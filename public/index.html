@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Personal MCP Ollama Chat</title>
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<main class="app-shell">
+			<aside class="memory-panel">
+				<div class="brand">
+					<div class="logo">M</div>
+					<div>
+						<h1>Personal MCP</h1>
+						<p>Local memory + Ollama chat</p>
+					</div>
+				</div>
+
+				<section class="card status-card">
+					<div class="card-title">Status</div>
+					<div id="status" class="status">Checking...</div>
+				</section>
+
+				<section class="card">
+					<div class="card-title">Add text memory</div>
+					<input
+						id="sourceName"
+						placeholder="Source name, e.g. Resume"
+					/>
+					<input id="tags" placeholder="Tags, e.g. resume, career" />
+					<textarea
+						id="memoryText"
+						rows="7"
+						placeholder="Paste your resume, bio, preferences, project notes, etc."
+					></textarea>
+					<button id="saveTextBtn">Save to MCP memory</button>
+				</section>
+
+				<section class="card">
+					<div class="card-title">Upload document</div>
+					<input
+						id="fileTags"
+						placeholder="Tags, e.g. resume, profile"
+					/>
+					<input
+						id="fileInput"
+						type="file"
+						accept=".txt,.md,.json,.csv,.pdf,.docx,.html,.xml,.yml,.yaml"
+					/>
+					<button id="uploadBtn">Upload to MCP memory</button>
+					<p class="hint">
+						Supports text, markdown, JSON, CSV, PDF and DOCX.
+					</p>
+				</section>
+			</aside>
+
+			<section class="chat-panel">
+				<header class="chat-header">
+					<div>
+						<h2>Chat</h2>
+						<p>
+							Ask: “What do you know about me?” after adding data.
+						</p>
+					</div>
+					<div class="model-box">
+						<label for="modelInput">Ollama model</label>
+						<input id="modelInput" placeholder="llama3.2:3b" />
+					</div>
+				</header>
+
+				<div id="messages" class="messages">
+					<div class="message assistant">
+						<div class="bubble">
+							Hi! Add some data about yourself on the left, then
+							ask me personal questions. I will retrieve matching
+							data from the local MCP memory before replying.
+						</div>
+					</div>
+				</div>
+
+				<form id="chatForm" class="chat-form">
+					<input
+						id="messageInput"
+						autocomplete="off"
+						placeholder="Ask anything..."
+					/>
+					<button type="submit">Send</button>
+				</form>
+			</section>
+		</main>
+
+		<div id="toast" class="toast hidden"></div>
+		<script src="/app.js"></script>
+	</body>
+</html>
